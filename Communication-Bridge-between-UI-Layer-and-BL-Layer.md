@@ -181,3 +181,6 @@ bridge.on("/actions/*", function(payload, sendBack){
 ** To Be Decided
 * Internal Message format
 ** To be decided.
+* It is clear that how UI Layer initialise ```bridge``` variable. How it got inserted on BL Layer code
+** To be decided.
+ 
