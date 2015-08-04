@@ -71,7 +71,7 @@ Because we need to load remote script, we cannot use bridge in sync way. ```isBr
 bridge.isBridgeReady // boolean - true/false
 ```
 
-### .onReady (method)
+### .onReady method
 It accept callback and fire when bridge is ready, if bridge is already ready then it fire immediately
 ```js
 bridge.onReady(callback)
@@ -80,7 +80,7 @@ if bridge is not ready, you can subscribe but you cannot publish anything.
 bridge may or may not hold messages in queue. [To be decided]
 
 
-### .on (method)
+### .on method
 
 ```on``` method is used to subscribe events. Please note that this is not equivalent to EventBus. In EventBus, you can publish or subscribe events. but In ```bridge``` we have two ends. Message published at one end will be delivered to other end.
 
@@ -100,7 +100,7 @@ id will be used to unsubscribe.
 ```bridge.on(path, callback)``` it accept callback, whenever any message comes, it will be fired.
 "*" means, get all messages !
 
-### .post (method)
+### .post method
 .post term is derived from .postMessage
 ```js
 bridge.post(path, payload, callback)
@@ -109,7 +109,7 @@ bridge.post(path, payload, callback)
 * payload is any object
 * callback - executed when other layer sendBack some data.
 
-### .off (method)
+### .off method
 
 ```js
 bridge.off(id)
