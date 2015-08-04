@@ -186,4 +186,10 @@ bridge.on("/actions/*", function(payload, sendBack){
   * When BL Layer is loaded locally then both will communicated using global variable ```UIBLLayerLoader.eventBus```
   * When BL Layer is loaded in Web Worker then both will communicate using postMessageAPI. (use this code to avoid race condition)
   * When BL Layer is loaded at Server - To be decided.
- 
+* How this code will get to know that what is path it captured
+```js
+bridge.on("/actions/*", function(payload, sendBack){ 
+//How this code will get to know that what is path it captured ?
+// is it /actions/addTodo or /actions/removeTodo
+});
+```
