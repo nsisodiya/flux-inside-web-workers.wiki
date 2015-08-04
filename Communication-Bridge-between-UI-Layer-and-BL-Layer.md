@@ -32,46 +32,46 @@ I am currently working on its implementation. Comment/Suggest any changes.
 * Bridge will use == "internal pubsub" when BL is executing directly on UI Thread.
 
 ```js
-import UIBLLayerLoader from 'UIBLLayerLoader';
+import BLLayerLoader from 'BLLayerLoader';
 
-var bridge = UIBLLayerLoader.load({
+var bridge = BLLayerLoader.load({
   url: 'http://cdnserver.com/dist/worker.bundle.js',
   method: "Local"
 });
 
-var bridge = UIBLLayerLoader.load({
+var bridge = BLLayerLoader.load({
   url: './dist/worker.bundle.js',
   method: "Local"
 });
 
-var bridge = UIBLLayerLoader.load({
+var bridge = BLLayerLoader.load({
   url: 'http://cdnserver.com/dist/worker.bundle.js',
   method: "Worker"
 });
 
 or
 
-var bridge = UIBLLayerLoader.load({
+var bridge = BLLayerLoader.load({
   url: 'ws://apiserver.com/app',
   method: "WebSocket"
 });
 
 or
 
-var bridge = UIBLLayerLoader.load({
+var bridge = BLLayerLoader.load({
   url: 'https://apiserver.com/api',
   method: "XMLHttpRequest"
 });
 ```
 
-### isBridgeReady
+### .isBridgeReady
 Because we need to load remote script, we cannot use bridge in sync way. ```isBridgeReady``` is a parameter which can check that bridge is ready to use or not.
 
 ```js
 bridge.isBridgeReady // boolean - true/false
 ```
 
-### onReady (method)
+### .onReady (method)
 It accept callback and fire when bridge is ready, if bridge is already ready then it fire immediately
 ```js
 bridge.onReady(callback)
@@ -101,6 +101,7 @@ id will be used to unsubscribe.
 "*" means, get all messages !
 
 ### .post (method)
+.post term is derived from .postMessage
 ```js
 bridge.post(path, payload, callback)
 ```
