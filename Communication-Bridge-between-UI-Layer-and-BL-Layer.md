@@ -178,9 +178,12 @@ bridge.on("/actions/*", function(payload, sendBack){
 ### Questions.
 
 * What happens when there are multiple subscriptions and every subscription want to send something.
-* *  To Be Decided
+  *  To Be Decided
 * Internal Message format
-* * To be decided.
+  * To be decided.
 * It is clear that how UI Layer initialise ```bridge``` variable. How it got inserted on BL Layer code
-* * To be decided.
+  * To be decided.
+  * When BL Layer is loaded locally then both will communicated using global variable ```UIBLLayerLoader.eventBus```
+  * When BL Layer is loaded in Web Worker then both will communicate using postMessageAPI. (use this code to avoid race condition)
+  * When BL Layer is loaded at Server - To be decided.
  
