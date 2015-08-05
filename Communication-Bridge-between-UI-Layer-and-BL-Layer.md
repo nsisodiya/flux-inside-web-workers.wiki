@@ -29,7 +29,7 @@ current master branch contains partial implementation.
 
 API
 ====
-I am currently working on its implementation. Comment/Suggest any changes.
+I am currently working on its implementation. Comment/Suggest any changes. https://github.com/nsisodiya/flux-inside-web-workers/issues/2
 
                 UI-BL Layer Bridge
 
@@ -227,3 +227,9 @@ bridge.on("/actions/*", function(payload, sendBack){
 // is it /actions/addTodo or /actions/removeTodo
 });
 ```
+
+
+Suggestions/Comment
+======================
+
+* https://github.com/nsisodiya/flux-inside-web-workers/issues/2
