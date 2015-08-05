@@ -14,6 +14,8 @@ Basic Idea
 ==========
 "Bridge" is basically a communication API for so that - One JavaScript Code can communicate to another JavaScript Code running in same or different environment.
 
+"Bridge" is basically a communication wrapper over some isolated code. This isolated code can present anywhere. An Application can have multiple Bridge.
+
 Usage
 =====
 Bridge is created mainly for UI-BL Layer communication, but It can be useful in many places. The baseline idea is one JavaScript code can communicate to another JavaScript code.
