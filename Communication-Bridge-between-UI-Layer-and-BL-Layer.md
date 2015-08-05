@@ -20,6 +20,13 @@ Usage
 =====
 Bridge is created mainly for UI-BL Layer communication, but It can be useful in many places. The baseline idea is one JavaScript code can communicate to another JavaScript code.
 
+Implementation 
+==============
+current master branch contains partial implementation.
+* Worker - done
+* Local - TODO
+* WebSocket - TODO
+
 API
 ====
 I am currently working on its implementation. Comment/Suggest any changes.
@@ -170,6 +177,31 @@ bridge.on("/models/usersModel/get", function(payload, sendBack){
 ```
 
 
+### Example 4 = Real Time Chat
+
+//On UI Layer
+```js
+bridge.on("/message/chat", function(payload, sendBack){
+  console.log(payload.user + ":" +  payload.text);
+});
+
+$("#sendButton").click(function(){
+    var text = $("input#message").val();
+    bridge.post("/server/message", text);
+});
+```
+
+//On BL Layer on Server
+```js
+bridge.on("/server/message", function(payload, sendBack){
+   bridge.post("/message/chat", {
+         user: userInfo.userName,
+         text: payload
+    });
+});
+```
+
+
 ### Subscribing multiple paths
 
 ```js
@@ -183,11 +215,10 @@ bridge.on("/actions/*", function(payload, sendBack){
 * What happens when there are multiple subscriptions and every subscription want to send something.
   *  To Be Decided
 * Internal Message format
-  * To be decided.
+  * done
 * It is clear that how UI Layer initialise ```bridge``` variable. How it got inserted on BL Layer code
-  * To be decided.
-  * When BL Layer is loaded locally then both will communicated using global variable ```UIBLLayerLoader.eventBus```
-  * When BL Layer is loaded in Web Worker then both will communicate using postMessageAPI. (use this code to avoid race condition)
+  * When BL Layer is loaded in Web Worker then both will communicate using postMessageAPI. - Done
+  * When BL Layer is loaded locally then both will communicated using global variable ```UIBLLayerLoader.eventBus``` - TODO
   * When BL Layer is loaded at Server - To be decided.
 * How this code will get to know that what is path it captured
 ```js
