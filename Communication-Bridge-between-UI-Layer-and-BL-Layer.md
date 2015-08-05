@@ -23,7 +23,7 @@ Bridge is created mainly for UI-BL Layer communication, but It can be useful in 
 Implementation 
 ==============
 current master branch contains partial implementation.
-* Worker - done
+* Worker - done - https://github.com/nsisodiya/flux-inside-web-workers/blob/master/js/common/BLLayerLoader.js
 * Local - TODO
 * WebSocket - TODO
 
