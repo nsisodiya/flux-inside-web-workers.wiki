@@ -24,7 +24,7 @@ Implementation
 ==============
 current master branch contains partial implementation.
 * Worker - done - https://github.com/nsisodiya/flux-inside-web-workers/blob/master/js/common/BLLayerLoader.js
-* Local - TODO
+* Local - done - https://github.com/nsisodiya/flux-inside-web-workers/blob/master/js/common/BLLayerLoader.js
 * WebSocket - TODO
 
 API
@@ -71,6 +71,13 @@ var bridge = BLLayerLoader.load({
   url: 'https://apiserver.com/api',
   method: "XMLHttpRequest"
 });
+```
+### .getBLBridge
+UI Layer call ```BLLayerLoader.load``` method to load BLLayer. It return bridge variable which will be used in UI Layer. BL Layer also need ```bridge``` variable. In order to get ```bridge``` variable, you need use ```.getBLBridge``` method.
+
+```js
+//ON BL Layer
+var bridge = BLLayerLoader.getBLBridge();
 ```
 
 ### .isBridgeReady
@@ -214,12 +221,6 @@ bridge.on("/actions/*", function(payload, sendBack){
 
 * What happens when there are multiple subscriptions and every subscription want to send something.
   *  To Be Decided
-* Internal Message format
-  * done
-* It is clear that how UI Layer initialise ```bridge``` variable. How it got inserted on BL Layer code
-  * When BL Layer is loaded in Web Worker then both will communicate using postMessageAPI. - Done
-  * When BL Layer is loaded locally then both will communicated using global variable ```UIBLLayerLoader.eventBus``` - TODO
-  * When BL Layer is loaded at Server - To be decided.
 * How this code will get to know that what is path it captured
 ```js
 bridge.on("/actions/*", function(payload, sendBack){ 
